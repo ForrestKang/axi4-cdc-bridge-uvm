@@ -1,0 +1,15 @@
+runs/
+build_make/
+xsim.dir/
+.Xil/
+*.log
+*.jou
+*.pb
+*.str
+*.vcd
+*.wdb
+*.fsdb
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
