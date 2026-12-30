@@ -13,3 +13,4 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+docs/04_Code_Walkthrough_and_Interview_Guide.md

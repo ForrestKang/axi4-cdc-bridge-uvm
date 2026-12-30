@@ -661,7 +661,7 @@ package axi4_pkg;
             wr_beat++;
           end
           cd = rand_between(cfg.s_w_wait_min, cfg.s_w_wait_max);
-          if (cd > 0) vif.wready <= 1'b0;
+          if (cd > 0 || aw_q.size() == 0) vif.wready <= 1'b0;
         end else if (cd > 0) begin
           cd--; vif.wready <= 1'b0;
         end else begin
@@ -1318,7 +1318,7 @@ package axi4_pkg;
       axi4_txn rt = axi4_txn::type_id::create("rt");
       rt.srandom((seed == 0) ? 1 : seed);
       for (int i = 0; i < n_ops; i++) begin
-        logic [15:0] slot_addr = 16'h3000 + (i % 32) * 16'h40;
+        logic [15:0] slot_addr = 16'h3000 + i * 16'h40;
         if (!rt.randomize() with { addr == slot_addr; len inside {[0:7]}; })
           `uvm_fatal("RAND_FAIL", "axi4_txn randomize failed")
         for (int bt = 0; bt <= int'(rt.len); bt++) begin
