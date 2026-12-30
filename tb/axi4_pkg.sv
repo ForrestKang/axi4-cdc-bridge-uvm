@@ -1096,10 +1096,14 @@ package axi4_pkg;
       int max_w = (mon_ref != null) ? mon_ref.max_wr_inf : 0;
       int max_r = (mon_ref != null) ? mon_ref.max_rd_inf : 0;
       real thr_bpc = real'(total_bytes) / real'(span);
+      real s_half = 5.0;
+      real s_mhz;
+      void'($value$plusargs("S_HALF_NS=%f", s_half));
+      s_mhz = (s_half > 0.0) ? (500.0 / s_half) : 100.0;
       `uvm_info("PERF_SUMMARY", $sformatf(
         "bursts=%0d beats=%0d bytes=%0d s_cycles=%0d avg_wr_lat=%.2f avg_rd_lat=%.2f avg_lat=%.2f p95_lat=%0d p99_lat=%0d max_lat=%0d thr_bpc=%.4f thr_mbs=%.2f max_wr_os=%0d max_rd_os=%0d ooo_wr=%0d ooo_rd=%0d",
         all_lat.size(), total_beats, total_bytes, span, avg_q(wr_lat), avg_q(rd_lat), avg_q(all_lat),
-        pct_q(all_lat, 0.95), pct_q(all_lat, 0.99), pct_q(all_lat, 1.0), thr_bpc, thr_bpc * 100.0,
+        pct_q(all_lat, 0.95), pct_q(all_lat, 0.99), pct_q(all_lat, 1.0), thr_bpc, thr_bpc * s_mhz,
         max_w, max_r, ooo_w, ooo_r), UVM_LOW)
     endfunction
   endclass
